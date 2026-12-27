@@ -22,7 +22,7 @@ function byteRange(header,size){
 }
 async function respond(event,parts){
  const [,tag,item,total]=parts, size=Number(total),film=Number(item);
- if(size>25000000||!size||!film||film>14)return empty(404);
+ if(size>25000000||!size||!film||film===2||film===15||film>19)return empty(404);
  const owner=routes.get(tag)||event.clientId;
  if(!owner)return empty(404);
  const tab=await self.clients.get(owner);
